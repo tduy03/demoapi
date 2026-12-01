@@ -30,11 +30,52 @@ namespace DemoApi.Repositories
         {
             return await _context.Users.AsNoTracking().ToListAsync();
         }
+
+        // Dùng để đọc
         public async Task<User?> GetUserById(int id)
         {
             return await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
         }
 
+        // Dùng để cập nhật hoặc xóa
+        public async Task<User?> GetByIdForUpdateAsync(int id)
+        {
+            return await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == id);
+        }
 
+        public async Task UpdateAsync(User user)
+        {
+            _context.Users.Update(user);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(User user)
+        {
+            _context.Users.Remove(user);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<List<User>> GetPagedAsync(
+            int page,
+            int pageSize)
+        {
+            return await _context.Users
+                .AsNoTracking()
+                .OrderBy(u => u.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+        }
+
+        public async Task<int> CountAsync()
+        {
+            return await _context.Users.CountAsync();
+        }
     }
 }

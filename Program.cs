@@ -1,4 +1,5 @@
 using DemoApi.Data;
+using DemoApi.Middleware;
 using DemoApi.Repositories;
 using DemoApi.Repositories.Interfaces;
 using DemoApi.Services;
@@ -31,6 +32,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseHttpsRedirection();
 

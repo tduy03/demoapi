@@ -8,5 +8,8 @@ namespace DemoApi.Services.Interfaces
         Task<List<User>> GetAllAsync();
         Task<User?> GetUserById(int id);
         Task<User> CreateAsync(CreateUserDto dto);
+        Task<User?> UpdateAsync(UpdateUserDto dto, int id);
+        Task<bool> DeleteAsync(int id);
+        Task<object> GetPagedAsync(int page, int pageSize);
     }
 }
