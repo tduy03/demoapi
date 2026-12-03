@@ -2,6 +2,7 @@
 using DemoApi.Entities;
 using DemoApi.Repositories.Interfaces;
 using DemoApi.Services.Interfaces;
+using System.Diagnostics;
 
 namespace DemoApi.Services
 {
@@ -62,6 +63,36 @@ namespace DemoApi.Services
                     Email = o.User.Email
                 }
             };
+        }
+
+        public async Task<OrderPerformanceResponseDto>
+        GetLatestOrdersPerformanceAsync(int userId)
+        {
+            const int take = 20;
+
+            var stopwatch = Stopwatch.StartNew();
+
+            var orders = await _orderRepository
+                .GetLatestOrdersByUserAsync(userId, take);
+
+            stopwatch.Stop();
+
+            var result = new OrderPerformanceResponseDto
+            {
+                UserId = userId,
+                TotalRecords = orders.Count,
+                ExecutionTimeMs = stopwatch.Elapsed.TotalMilliseconds,
+
+                Data = orders.Select(o => new OrderResponseDto
+                {
+                    Id = o.Id,
+                    TotalAmount = o.TotalAmount,
+                    CreatedAt = o.CreatedAt,
+                    UserId = o.UserId
+                }).ToList()
+            };
+
+            return result;
         }
     }
 }

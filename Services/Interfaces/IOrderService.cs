@@ -6,5 +6,7 @@ namespace DemoApi.Services.Interfaces
     {
         Task<PagedResponseDto<OrderResponseDto>> GetPagedAsync(int pageNumber,
         int pageSize);
+
+        Task<OrderPerformanceResponseDto> GetLatestOrdersPerformanceAsync(int userId);
     }
 }

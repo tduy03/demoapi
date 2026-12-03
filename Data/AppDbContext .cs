@@ -19,6 +19,15 @@ namespace DemoApi.Data
                 .HasMany(u => u.Orders)
                 .WithOne(o => o.User)
                 .HasForeignKey(o => o.UserId);
+
+            modelBuilder.Entity<Order>()
+                .HasIndex(o => new
+                {
+                    o.UserId,
+                    o.CreatedAt
+                })
+                .IsDescending(false, true)
+                .HasDatabaseName("IX_Orders_UserId_CreatedAt");
         }
     }
 }

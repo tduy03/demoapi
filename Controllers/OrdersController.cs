@@ -23,5 +23,19 @@ namespace DemoApi.Controllers
             pageSize);
             return Ok(result);
         }
+
+        [HttpGet("performance-test/{userId:int}")]
+        public async Task<IActionResult> PerformanceTest(int userId)
+        {
+            if (userId <= 0)
+            {
+                return BadRequest("UserId must be greater than 0.");
+            }
+
+            var result = await _orderService
+                .GetLatestOrdersPerformanceAsync(userId);
+
+            return Ok(result);
+        }
     }
 }

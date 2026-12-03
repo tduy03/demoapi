@@ -41,7 +41,9 @@ namespace DemoApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "CreatedAt")
+                        .IsDescending(false, true)
+                        .HasDatabaseName("IX_Orders_UserId_CreatedAt");
 
                     b.ToTable("Orders");
                 });
@@ -73,12 +75,17 @@ namespace DemoApi.Migrations
             modelBuilder.Entity("DemoApi.Entities.Order", b =>
                 {
                     b.HasOne("DemoApi.Entities.User", "User")
-                        .WithMany()
+                        .WithMany("Orders")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("DemoApi.Entities.User", b =>
+                {
+                    b.Navigation("Orders");
                 });
 #pragma warning restore 612, 618
         }
